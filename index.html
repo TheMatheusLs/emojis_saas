@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dev Emojis — Referência para Prints</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --bg:       #090c12;
+  --surface:  #111720;
+  --surface2: #161e2c;
+  --border:   #1c2840;
+  --border2:  #243250;
+  --text:     #cdd6f4;
+  --text2:    #6e7fa0;
+  --text3:    #3a4a65;
+  --mono:     'JetBrains Mono', monospace;
+  --display:  'Syne', sans-serif;
+  --radius:   10px;
+  --header-h: 150px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 13px;
+  min-height: 100vh;
+}
+
+/* Subtle grid overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(100,160,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100,160,255,.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── HEADER ─────────────────────────────────────────── */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(9,12,18,.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 24px 0;
+}
+.header-inner { max-width: 1300px; margin: 0 auto; }
+
+.row-top {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-icon { font-size: 22px; }
+h1 {
+  font-family: var(--display);
+  font-size: 20px; font-weight: 800;
+  color: #fff; letter-spacing: -.03em;
+}
+.total-badge {
+  font-size: 11px; color: var(--text3);
+  border: 1px solid var(--border);
+  padding: 3px 10px; border-radius: 100px;
+}
+.total-badge b { color: var(--text2); }
+
+.search-row {
+  position: relative; margin-bottom: 12px;
+}
+.search-icon {
+  position: absolute; left: 12px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3); pointer-events: none;
+}
+#search {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 36px 10px 36px;
+  color: var(--text);
+  font-family: var(--mono); font-size: 12px;
+  outline: none;
+  transition: border-color .15s;
+}
+#search::placeholder { color: var(--text3); }
+#search:focus { border-color: var(--border2); }
+
+#btn-clear {
+  position: absolute; right: 10px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  color: var(--text3); cursor: pointer;
+  font-size: 14px; padding: 4px 6px;
+  border-radius: 4px; display: none;
+  transition: color .15s;
+}
+#btn-clear:hover { color: var(--text2); }
+#btn-clear.visible { display: block; }
+
+.pills-row {
+  display: flex; gap: 5px;
+  overflow-x: auto; padding-bottom: 12px;
+  scrollbar-width: none;
+}
+.pills-row::-webkit-scrollbar { display: none; }
+
+.pill {
+  flex-shrink: 0;
+  display: flex; align-items: center; gap: 5px;
+  padding: 5px 11px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: var(--mono); font-size: 11px;
+  color: var(--text2); cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
+  white-space: nowrap; user-select: none;
+}
+.pill:hover { color: var(--text); border-color: var(--border2); }
+.pill.active {
+  color: var(--pill-color, #fff) !important;
+  border-color: var(--pill-color, #fff) !important;
+  background: color-mix(in srgb, var(--pill-color, #fff) 12%, transparent) !important;
+}
+.pill-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--pill-color, #fff);
+}
+
+/* ── MAIN ────────────────────────────────────────────── */
+main {
+  max-width: 1300px; margin: 0 auto;
+  padding: 28px 24px 80px;
+  position: relative; z-index: 1;
+}
+
+/* ── SECTION ─────────────────────────────────────────── */
+.section { margin-bottom: 36px; }
+
+.section-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px;
+}
+.section-bar {
+  width: 3px; height: 22px; border-radius: 2px;
+  background: var(--cat-color, #fff); flex-shrink: 0;
+}
+.section-title {
+  font-family: var(--display);
+  font-size: 15px; font-weight: 700; color: #fff;
+}
+.section-badge {
+  margin-left: auto;
+  font-size: 10px; color: var(--text3);
+  border: 1px solid var(--border);
+  padding: 2px 8px; border-radius: 100px;
+}
+
+/* ── GRID ────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 6px;
+}
+
+/* ── CHIP ────────────────────────────────────────────── */
+.chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 10px 13px;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 8px;
+  cursor: pointer; text-align: center;
+  position: relative; overflow: hidden;
+  transition: background .12s, border-color .12s, transform .1s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.chip::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--cat-color, #fff);
+  opacity: 0; pointer-events: none;
+  transition: opacity .15s;
+}
+.chip:hover {
+  background: var(--surface2);
+  border-color: var(--border2);
+  transform: translateY(-2px);
+}
+.chip:hover::after { opacity: .04; }
+.chip:active { transform: translateY(0); }
+
+.chip.copied {
+  border-color: var(--cat-color, #fff) !important;
+  background: color-mix(in srgb, var(--cat-color, #fff) 8%, var(--surface)) !important;
+}
+
+.chip-em {
+  font-size: 28px; line-height: 1;
+  transition: transform .15s;
+  position: relative; z-index: 1;
+}
+.chip:hover .chip-em { transform: scale(1.14); }
+
+.chip-lbl {
+  font-size: 10.5px; color: var(--text2); line-height: 1.3;
+  position: relative; z-index: 1;
+  transition: opacity .15s;
+}
+.chip-ok {
+  position: absolute; bottom: 8px;
+  left: 0; right: 0; text-align: center;
+  font-size: 10px; font-weight: 700;
+  color: var(--cat-color, #fff);
+  opacity: 0; transition: opacity .15s;
+  z-index: 2;
+}
+.chip.copied .chip-lbl { opacity: 0; }
+.chip.copied .chip-ok  { opacity: 1; }
+
+/* ── EMPTY STATE ─────────────────────────────────────── */
+.empty {
+  text-align: center; padding: 60px 20px;
+  color: var(--text3); display: none;
+}
+.empty big { font-size: 36px; display: block; margin-bottom: 12px; }
+.empty-msg { font-size: 13px; }
+
+/* ── TOAST ───────────────────────────────────────────── */
+#toast {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  padding: 10px 22px;
+  font-size: 13px; color: var(--text);
+  opacity: 0; transition: opacity .2s, transform .2s;
+  pointer-events: none; z-index: 999;
+  white-space: nowrap;
+}
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 600px) {
+  header { padding: 14px 16px 0; }
+  main   { padding: 20px 16px 60px; }
+  .grid  { grid-template-columns: repeat(auto-fill, minmax(105px,1fr)); gap: 5px; }
+  .chip  { padding: 14px 8px 12px; }
+  .chip-em { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+
+    <div class="row-top">
+      <div class="logo">
+        <span class="logo-icon">⌨️</span>
+        <h1>Dev Emojis</h1>
+      </div>
+      <span class="total-badge" id="total-badge">carregando…</span>
+    </div>
+
+    <div class="search-row">
+      <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" id="search" placeholder="Buscar por nome ou emoji…" autocomplete="off" spellcheck="false">
+      <button id="btn-clear" title="Limpar">✕</button>
+    </div>
+
+    <div class="pills-row" id="pills-row"></div>
+
+  </div>
+</header>
+
+<main id="main">
+  <div class="empty" id="empty">
+    <big>🔍</big>
+    <span class="empty-msg">Nenhum emoji encontrado para "<b id="empty-q"></b>"</span>
+  </div>
+</main>
+
+<div id="toast"></div>
+
+<script>
+/* ── DATA ──────────────────────────────────────────────── */
+const cats = [
+  {
+    id: 'status', icon: '🟢', color: '#a6e3a1',
+    title: 'Status & Resultado',
+    items: [
+      {e:'✅', l:'Sucesso'},      {e:'❌', l:'Falha'},
+      {e:'⚠️', l:'Aviso'},        {e:'ℹ️', l:'Info'},
+      {e:'🟢', l:'OK / Online'},  {e:'🔴', l:'Crítico / Offline'},
+      {e:'🟡', l:'Atenção'},      {e:'🟠', l:'Degradado'},
+      {e:'⛔', l:'Bloqueado'},    {e:'🚫', l:'Proibido'},
+      {e:'💀', l:'Fatal / Crash'},{e:'✔️', l:'Check simples'},
+    ]
+  },
+  {
+    id: 'pastas', icon: '📂', color: '#f9e2af',
+    title: 'Pastas & Arquivos',
+    items: [
+      {e:'📁', l:'Pasta fechada'}, {e:'📂', l:'Pasta aberta'},
+      {e:'📄', l:'Arquivo'},       {e:'📝', l:'Log / texto'},
+      {e:'📋', l:'Clipboard'},     {e:'🗂️', l:'Múlt. arquivos'},
+      {e:'🗃️', l:'Arquivado'},     {e:'📦', l:'Pacote'},
+      {e:'🗄️', l:'Storage'},       {e:'🗑️', l:'Lixeira'},
+      {e:'📌', l:'Fixado'},        {e:'📎', l:'Anexo'},
+      {e:'💽', l:'Disco local'},   {e:'💿', l:'Mídia / CD'},
+      {e:'🔗', l:'Caminho / link'},{e:'📂', l:'Dir. atual'},
+    ]
+  },
+  {
+    id: 'crud', icon: '✏️', color: '#fab387',
+    title: 'Criando, Editando & Deletando',
+    items: [
+      {e:'➕', l:'Criando'},       {e:'✏️', l:'Editando'},
+      {e:'🔀', l:'Movendo'},       {e:'📋', l:'Copiando'},
+      {e:'✂️', l:'Cortando'},      {e:'🗑️', l:'Deletando'},
+      {e:'📥', l:'Importando'},    {e:'📤', l:'Exportando'},
+      {e:'🆕', l:'Novo'},          {e:'🔄', l:'Atualizando'},
+      {e:'🔃', l:'Sincronizando'}, {e:'🔁', l:'Recriando'},
+      {e:'💾', l:'Salvando'},      {e:'📸', l:'Snapshot'},
+    ]
+  },
+  {
+    id: 'erros', icon: '💥', color: '#f38ba8',
+    title: 'Erros & Exceções',
+    items: [
+      {e:'❌', l:'Erro simples'},  {e:'💥', l:'Crash'},
+      {e:'🔥', l:'Crítico'},       {e:'😱', l:'Inesperado'},
+      {e:'🚨', l:'Alerta crítico'},{e:'⛔', l:'Stop error'},
+      {e:'💣', l:'Perigoso'},      {e:'🛑', l:'Halt'},
+      {e:'⚡', l:'Erro elétrico'}, {e:'🧨', l:'Destrutivo'},
+      {e:'😵', l:'Estado inválido'},{e:'🤯', l:'Panic'},
+      {e:'☠️', l:'Processo morto'},{e:'🌋', l:'Meltdown'},
+      {e:'💔', l:'Conexão perdida'},{e:'🫠', l:'Saiu silencioso'},
+    ]
+  },
+  {
+    id: 'debug', icon: '🐛', color: '#89b4fa',
+    title: 'Debug & Logs',
+    items: [
+      {e:'🐛', l:'Bug'},           {e:'🔍', l:'Investigando'},
+      {e:'🕵️', l:'Detective / trace'},{e:'💡', l:'Insight'},
+      {e:'🔎', l:'Detalhe / zoom'},{e:'📖', l:'Lendo log'},
+      {e:'📜', l:'Log longo'},     {e:'🧵', l:'Thread / stack'},
+      {e:'🎯', l:'Hit / encontrou'},{e:'❓', l:'Desconhecido'},
+      {e:'🤔', l:'Analisando'},    {e:'🔭', l:'Observando'},
+      {e:'🪵', l:'Verbose log'},   {e:'🧯', l:'Tratando erro'},
+    ]
+  },
+  {
+    id: 'sim', icon: '🔬', color: '#cba6f7',
+    title: 'Simulações & ML',
+    items: [
+      {e:'⚙️', l:'Configurando'},    {e:'🧩', l:'Montando ambiente'},
+      {e:'📐', l:'Parâmetros'},      {e:'🎛️', l:'Controles'},
+      {e:'🔬', l:'Setup científico'},{e:'🌱', l:'Seed'},
+      {e:'🧠', l:'Modelo / IA'},     {e:'📸', l:'Checkpoint'},
+      {e:'🔄', l:'Iterando'},        {e:'🌀', l:'Epoch'},
+      {e:'📈', l:'Loss melhorando'}, {e:'📉', l:'Loss caindo (bom!)'},
+      {e:'🏁', l:'Finalizado'},      {e:'🎯', l:'Objetivo atingido'},
+      {e:'✨', l:'Concluído'},        {e:'🏆', l:'Melhor resultado'},
+    ]
+  },
+  {
+    id: 'rede', icon: '🌐', color: '#94e2d5',
+    title: 'Rede & API',
+    items: [
+      {e:'🌐', l:'Web / HTTP'},    {e:'📡', l:'API / request'},
+      {e:'🔗', l:'URL / endpoint'},{e:'📨', l:'Request enviado'},
+      {e:'📩', l:'Response'},      {e:'🔌', l:'Conectado'},
+      {e:'🔋', l:'Rate limit'},    {e:'⏰', l:'Timeout'},
+      {e:'🚧', l:'Em manutenção'}, {e:'📬', l:'Webhook'},
+      {e:'🔄', l:'Retry'},         {e:'⬆️', l:'Upload'},
+      {e:'⬇️', l:'Download'},      {e:'🛡️', l:'Proteção / CORS'},
+    ]
+  },
+  {
+    id: 'db', icon: '🗄️', color: '#f5c2e7',
+    title: 'Banco de Dados',
+    items: [
+      {e:'🗄️', l:'Banco de dados'},{e:'💽', l:'Storage'},
+      {e:'🔍', l:'Query'},          {e:'➕', l:'Insert'},
+      {e:'✏️', l:'Update'},         {e:'🗑️', l:'Delete'},
+      {e:'🔒', l:'Transaction'},    {e:'♻️', l:'Rollback'},
+      {e:'🔑', l:'Primary key'},    {e:'📊', l:'Aggregate'},
+      {e:'🔗', l:'Join / relação'}, {e:'💾', l:'Backup'},
+      {e:'📤', l:'Migração up'},    {e:'📥', l:'Migração down'},
+    ]
+  },
+  {
+    id: 'auth', icon: '🔒', color: '#eba0ac',
+    title: 'Auth & Segurança',
+    items: [
+      {e:'🔒', l:'Bloqueado'},     {e:'🔓', l:'Desbloqueado'},
+      {e:'🔑', l:'Token / chave'}, {e:'🛡️', l:'Protegido'},
+      {e:'👤', l:'Usuário'},        {e:'👥', l:'Grupo / roles'},
+      {e:'🎫', l:'Sessão'},         {e:'⛔', l:'Acesso negado'},
+      {e:'✅', l:'Acesso OK'},      {e:'🕵️', l:'Auditoria'},
+      {e:'🔐', l:'Criptografado'}, {e:'🧯', l:'Vulnerabilidade'},
+      {e:'🚪', l:'Logout'},         {e:'🪪', l:'Identidade'},
+    ]
+  },
+  {
+    id: 'perf', icon: '⏱️', color: '#89dceb',
+    title: 'Performance & Tempo',
+    items: [
+      {e:'⏱️', l:'Cronômetro'},    {e:'⏳', l:'Aguardando'},
+      {e:'🚀', l:'Rápido'},        {e:'🐢', l:'Lento'},
+      {e:'📊', l:'Métricas'},      {e:'💨', l:'Muito rápido'},
+      {e:'🔋', l:'Recursos'},      {e:'💾', l:'Memória'},
+      {e:'🧮', l:'CPU'},           {e:'🌡️', l:'Temperatura'},
+      {e:'📈', l:'Crescendo'},     {e:'⚡', l:'Alta latência'},
+      {e:'📉', l:'Caindo'},        {e:'🎯', l:'Benchmark'},
+    ]
+  },
+  {
+    id: 'sys', icon: '⚙️', color: '#a6e3a1',
+    title: 'Sistema & Processo',
+    items: [
+      {e:'🚀', l:'Iniciando'},     {e:'🛑', l:'Parando'},
+      {e:'🔄', l:'Reiniciando'},   {e:'⏸️', l:'Pausado'},
+      {e:'▶️', l:'Rodando'},       {e:'⏹️', l:'Parado'},
+      {e:'♻️', l:'Cleanup'},       {e:'🧹', l:'Limpando'},
+      {e:'⚙️', l:'Configurando'},  {e:'🔧', l:'Consertando'},
+      {e:'🏥', l:'Health check'},  {e:'💉', l:'Injeção / DI'},
+      {e:'👻', l:'Proc. fantasma'},{e:'🔁', l:'Loop'},
+      {e:'🌊', l:'Stream / pipe'}, {e:'🧱', l:'Worker / job'},
+    ]
+  },
+  {
+    id: 'git', icon: '🚀', color: '#b4befe',
+    title: 'Git & Deploy',
+    items: [
+      {e:'🚀', l:'Deploy'},        {e:'📦', l:'Build'},
+      {e:'🔀', l:'Merge'},         {e:'🌿', l:'Branch'},
+      {e:'🏷️', l:'Tag / release'}, {e:'📝', l:'Commit'},
+      {e:'⬆️', l:'Push'},          {e:'⬇️', l:'Pull'},
+      {e:'🔙', l:'Revert'},        {e:'🔍', l:'Code review'},
+      {e:'✅', l:'CI passou'},      {e:'❌', l:'CI falhou'},
+      {e:'🐙', l:'GitHub'},        {e:'🔱', l:'Fork'},
+      {e:'🌐', l:'Prod'},          {e:'🧪', l:'Staging'},
+    ]
+  },
+  {
+    id: 'test', icon: '🧪', color: '#fab387',
+    title: 'Testes',
+    items: [
+      {e:'🧪', l:'Teste'},         {e:'✅', l:'Passou'},
+      {e:'❌', l:'Falhou'},        {e:'⏭️', l:'Pulado'},
+      {e:'🎯', l:'Coverage'},      {e:'🔬', l:'Unit test'},
+      {e:'🔭', l:'Integration'},   {e:'🏋️', l:'Load test'},
+      {e:'📊', l:'Relatório'},     {e:'🐛', l:'Regressão'},
+      {e:'🎲', l:'Fuzzing'},       {e:'🧩', l:'Mock / stub'},
+      {e:'🕐', l:'Flaky / timeout'},{e:'🏁', l:'Suite concluída'},
+    ]
+  },
+  {
+    id: 'data', icon: '📊', color: '#89b4fa',
+    title: 'Dados & Analytics',
+    items: [
+      {e:'📊', l:'Gráfico / chart'},{e:'📈', l:'Crescendo'},
+      {e:'📉', l:'Caindo'},         {e:'📋', l:'Relatório'},
+      {e:'🗃️', l:'Dataset'},        {e:'🔢', l:'Números'},
+      {e:'💹', l:'Financeiro'},     {e:'🎲', l:'Aleatório'},
+      {e:'🧮', l:'Calculando'},     {e:'🔍', l:'Analisando'},
+      {e:'🗺️', l:'Mapa / geo'},     {e:'🧬', l:'Modelo de dados'},
+    ]
+  },
+  {
+    id: 'notif', icon: '🔔', color: '#f5c2e7',
+    title: 'Notificações & Mensagens',
+    items: [
+      {e:'🔔', l:'Notificação'},   {e:'🔕', l:'Silenciado'},
+      {e:'📢', l:'Broadcast'},     {e:'📣', l:'Alerta geral'},
+      {e:'💬', l:'Mensagem'},      {e:'📩', l:'Recebido'},
+      {e:'📨', l:'Enviado'},       {e:'📮', l:'Fila / queue'},
+      {e:'🗣️', l:'Evento emitido'},{e:'📲', l:'Push notification'},
+      {e:'🔇', l:'Muted / dropped'},{e:'📯', l:'Anúncio'},
+    ]
+  },
+];
+
+/* ── COUNT ─────────────────────────────────────────────── */
+const totalEmojis = cats.reduce((a, c) => a + c.items.length, 0);
+document.getElementById('total-badge').innerHTML =
+  `<b>${totalEmojis}</b> emojis &nbsp;·&nbsp; <b>${cats.length}</b> categorias`;
+
+/* ── RENDER PILLS ──────────────────────────────────────── */
+const pillsRow = document.getElementById('pills-row');
+let activeId = null;
+
+cats.forEach(cat => {
+  const pill = document.createElement('div');
+  pill.className = 'pill';
+  pill.dataset.id = cat.id;
+  pill.style.setProperty('--pill-color', cat.color);
+  pill.innerHTML = `<span class="pill-dot"></span>${cat.title}`;
+  pill.addEventListener('click', () => {
+    activeId = activeId === cat.id ? null : cat.id;
+    document.querySelectorAll('.pill').forEach(p =>
+      p.classList.toggle('active', p.dataset.id === activeId));
+    renderFilter();
+  });
+  pillsRow.appendChild(pill);
+});
+
+/* ── RENDER SECTIONS ───────────────────────────────────── */
+const mainEl = document.getElementById('main');
+const emptyEl = document.getElementById('empty');
+
+cats.forEach(cat => {
+  const sec = document.createElement('section');
+  sec.className = 'section'; sec.dataset.id = cat.id;
+
+  sec.innerHTML = `
+    <div class="section-head">
+      <div class="section-bar" style="background:${cat.color}"></div>
+      <span class="section-title">${cat.icon}&ensp;${cat.title}</span>
+      <span class="section-badge">${cat.items.length}</span>
+    </div>
+    <div class="grid" data-cat="${cat.id}"></div>
+  `;
+
+  const grid = sec.querySelector('.grid');
+
+  cat.items.forEach(item => {
+    const chip = document.createElement('div');
+    chip.className = 'chip';
+    chip.dataset.e = item.e;
+    chip.dataset.l = item.l.toLowerCase();
+    chip.style.setProperty('--cat-color', cat.color);
+    chip.innerHTML = `
+      <span class="chip-em">${item.e}</span>
+      <span class="chip-lbl">${item.l}</span>
+      <span class="chip-ok">copiado ✓</span>
+    `;
+    chip.addEventListener('click', () => copyIt(chip, item.e));
+    grid.appendChild(chip);
+  });
+
+  mainEl.insertBefore(sec, emptyEl);
+});
+
+/* ── SEARCH ────────────────────────────────────────────── */
+const searchEl = document.getElementById('search');
+const clearBtn = document.getElementById('btn-clear');
+
+searchEl.addEventListener('input', () => {
+  clearBtn.classList.toggle('visible', searchEl.value.length > 0);
+  renderFilter();
+});
+clearBtn.addEventListener('click', () => {
+  searchEl.value = '';
+  clearBtn.classList.remove('visible');
+  renderFilter();
+  searchEl.focus();
+});
+
+function renderFilter() {
+  const q = searchEl.value.toLowerCase().trim();
+  let total = 0;
+
+  document.querySelectorAll('.section').forEach(sec => {
+    const id = sec.dataset.id;
+    const catMatch = !activeId || id === activeId;
+    if (!catMatch) { sec.style.display = 'none'; return; }
+
+    let vis = 0;
+    sec.querySelectorAll('.chip').forEach(chip => {
+      const show = !q || chip.dataset.l.includes(q) || chip.dataset.e === q;
+      chip.style.display = show ? '' : 'none';
+      if (show) vis++;
+    });
+    sec.style.display = vis > 0 ? '' : 'none';
+    total += vis;
+  });
+
+  emptyEl.style.display = total === 0 ? 'block' : 'none';
+  document.getElementById('empty-q').textContent = q || activeId || '';
+}
+
+/* ── COPY ──────────────────────────────────────────────── */
+const toast = document.getElementById('toast');
+let toastTimer;
+
+function copyIt(chip, emoji) {
+  const done = () => {
+    chip.classList.add('copied');
+    setTimeout(() => chip.classList.remove('copied'), 1500);
+    showToast(`${emoji}  copiado!`);
+  };
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(emoji).then(done).catch(fallback);
+  } else { fallback(); }
+
+  function fallback() {
+    const t = document.createElement('textarea');
+    t.value = emoji; document.body.appendChild(t);
+    t.select(); document.execCommand('copy');
+    document.body.removeChild(t); done();
+  }
+}
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+}
+</script>
+</body>
+</html>
